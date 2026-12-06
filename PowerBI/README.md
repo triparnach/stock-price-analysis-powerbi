@@ -2,6 +2,8 @@
 
 Open `StockPriceAnalysis.pbip` in Power BI Desktop. The report is designed around the included daily price table and supports company and date filtering. The model reads the public, versioned CSV from this repository so another person can open the project without editing a local file path.
 
+For recruiters and visitors who do not have Power BI Desktop, the same project data is also presented in a [public interactive browser dashboard](https://triparnach.github.io/stock-price-analysis-powerbi/). The Power BI report remains the native analysis deliverable in this folder.
+
 ## Dashboard pages
 
 - **Market Overview** — company and date slicers, latest close, return and volatility cards, adjusted close with 20/200-day averages, and volume comparison.

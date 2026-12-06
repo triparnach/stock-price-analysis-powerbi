@@ -2,6 +2,13 @@
 
 Download real historical market prices, analyze them with Pandas time-series tools, and explore the results in an interactive Power BI report.
 
+**[Open the interactive browser dashboard](https://triparnach.github.io/stock-price-analysis-powerbi/)** · **[Open the Power BI project](PowerBI/StockPriceAnalysis.pbip)**
+
+The browser dashboard is published for portfolio visitors; the Power BI project is included for review and refresh in Power BI Desktop.
+
+![Stock dashboard preview](docs/assets/stock-analysis-dashboard.png)
+
+**Roadmap project:** [Stock Price Analysis](https://roadmap.sh/projects/stock-price-analysis)  
 **Power BI project:** [`PowerBI/StockPriceAnalysis.pbip`](PowerBI/StockPriceAnalysis.pbip)
 
 ## What is included
@@ -12,6 +19,8 @@ Download real historical market prices, analyze them with Pandas time-series too
 - Calendar and company dimensions prepared for a Power BI star schema.
 - An analysis notebook with close-price, moving-average, and volume charts.
 - A source-controlled Power BI project, DAX measures, and dashboard refresh notes.
+- A public interactive browser dashboard with company, date, price-frequency, and price-field filters.
+- A visual dashboard preview embedded above so the work is visible directly on this page.
 
 ## Run the analysis
 
@@ -32,6 +41,14 @@ python scripts/refresh_data.py --tickers AAPL MSFT --start 2021-01-01
 The script writes `stock_prices_daily.csv`, `stock_prices_weekly.csv`, `stock_prices_monthly.csv`, `dim_company.csv`, and `dim_date.csv` under `data/processed/`. Add any supported Yahoo Finance symbols with `--tickers`, for example `AAPL MSFT NVDA`.
 
 Open `notebooks/stock_price_analysis.ipynb` in Jupyter to explore the Pandas workflow and plots.
+
+Rebuild the recruiter-facing browser dashboard after refreshing the CSVs:
+
+```powershell
+python scripts/build_web_dashboard.py
+```
+
+This updates `docs/index.html` and the README preview image. GitHub Actions publishes changes from `docs/` to the live dashboard link above.
 
 ## Open the Power BI report
 
@@ -58,6 +75,7 @@ notebooks/            Guided Pandas analysis notebook
 scripts/              Data refresh command
 src/                  Download, metrics, resampling, and export logic
 PowerBI/              PBIP report, model, theme, measures, and refresh notes
+docs/                 Published interactive browser dashboard and visual preview
 ```
 
 ## License
