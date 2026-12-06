@@ -2,7 +2,6 @@
 
 Download real historical market prices, analyze them with Pandas time-series tools, and explore the results in an interactive Power BI report.
 
-**Roadmap project:** [Stock Price Analysis](https://roadmap.sh/projects/stock-price-analysis)  
 **Power BI project:** [`PowerBI/StockPriceAnalysis.pbip`](PowerBI/StockPriceAnalysis.pbip)
 
 ## What is included
