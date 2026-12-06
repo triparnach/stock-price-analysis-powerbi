@@ -6,7 +6,7 @@ The companion [interactive browser dashboard](https://triparnach.github.io/stock
 
 ## Dashboard pages
 
-- **Market Overview** — company and date slicers, latest close, return and volatility cards, adjusted close with 20/200-day averages, and volume comparison.
+- **Market Overview** — company and date slicers, volatility and traded-volume KPIs, daily closing-price trends by company, and volume charts.
 - **Returns & Frequency** — weekly and monthly price and volume comparisons.
 
 ## Refreshing the data
