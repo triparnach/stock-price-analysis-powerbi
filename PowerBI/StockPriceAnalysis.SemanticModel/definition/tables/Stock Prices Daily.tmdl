@@ -1,0 +1,157 @@
+table 'Stock Prices Daily'
+	lineageTag: a55b8a73-7e6b-44dc-9983-2bf23ff1b95a
+
+	measure 'Latest Close' =
+		VAR LastVisibleDate = MAX ( Date[Date] )
+		RETURN
+			CALCULATE (
+				MAX ( 'Stock Prices Daily'[Adj Close] ),
+				KEEPFILTERS ( Date[Date] = LastVisibleDate )
+			)
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 826d0c0b-10ed-4dab-a14c-894a46f4dd90
+
+	measure 'Average Close' = AVERAGE ( 'Stock Prices Daily'[Adj Close] )
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 5ea6efba-e3a6-47b1-a40e-6736da792b76
+
+	measure 'Average Daily Return %' = AVERAGE ( 'Stock Prices Daily'[Daily Return %] )
+		formatString: 0.00%;(0.00%);-
+		lineageTag: 761ec848-2250-42bb-a814-97108379da88
+
+	measure '20-Day Moving Average' = AVERAGE ( 'Stock Prices Daily'[MA20] )
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: f288bec1-9e90-4dc7-94de-c64f7c6b8263
+
+	measure '200-Day Moving Average' = AVERAGE ( 'Stock Prices Daily'[MA200] )
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 5ec5192f-a8a8-4b71-bce4-f7ac5c116bf5
+
+	measure 'Total Volume' = SUM ( 'Stock Prices Daily'[Volume] )
+		formatString: #,0
+		lineageTag: 94211d15-fd1b-492c-9cce-58febc05ddf1
+
+	measure 'Annualized Volatility %' = STDEV.P ( 'Stock Prices Daily'[Daily Return %] ) * SQRT ( 252 )
+		formatString: 0.00%;(0.00%);-
+		lineageTag: 309e8c36-9b00-4e0c-95ef-aea6d46779f5
+
+	measure 'Maximum Drawdown %' = MIN ( 'Stock Prices Daily'[Drawdown %] )
+		formatString: 0.00%;(0.00%);-
+		lineageTag: 74251209-bb7d-4886-bd7b-5a5fb49c7a5a
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Date
+		lineageTag: ee24c209-36e7-42ee-b87c-68afae784f64
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+		lineageTag: 367226ec-618c-45c2-8a23-0e29cfba2492
+
+	column Company
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Company
+		lineageTag: c5be9dd2-6a76-4569-b7b0-779639dc84e4
+
+	column Open
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Open
+		lineageTag: e507644e-87f1-446d-8189-5a1690f7cd96
+
+	column High
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: High
+		lineageTag: 4e76a019-8950-45b2-8a9c-8399f0c3557c
+
+	column Low
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Low
+		lineageTag: 2ae0ebd6-933a-4860-a8a9-d64fa3dc96ce
+
+	column Close
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Close
+		lineageTag: 958c5f43-63db-468e-92c8-4d1743a88fc6
+
+	column 'Adj Close'
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Adj Close
+		lineageTag: 9b32c03e-16fc-439d-a686-8dfd0bb900e7
+
+	column Volume
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Volume
+		lineageTag: 21ab6cc3-4355-4a12-adab-1c66ff336ad1
+
+	column 'Daily Return %'
+		dataType: double
+		formatString: 0.00%;(0.00%);-
+		summarizeBy: average
+		sourceColumn: Daily Return %
+		lineageTag: a5be0b95-7fe2-496c-ad0c-b5e21bb8b837
+
+	column MA20
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: MA20
+		lineageTag: 8f0a7494-71cb-4835-863f-cdb4ae99804f
+
+	column MA200
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: MA200
+		lineageTag: 186b4f5c-cab7-4071-8899-d30d7a574db5
+
+	column 'Drawdown %'
+		dataType: double
+		formatString: 0.00%;(0.00%);-
+		summarizeBy: average
+		sourceColumn: Drawdown %
+		lineageTag: 95422c94-646f-4d65-a0b9-dd810a0120d7
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+		lineageTag: b5f73b94-4450-42b0-a0b6-3f7ff3a0ee4d
+
+	column Month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Month
+		lineageTag: b5774496-58e5-48ad-ac75-ab18d030d25e
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+		lineageTag: 4e93431a-4415-4fc2-9e17-19ddb45721f4
+
+	partition 'Stock Prices Daily' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/triparnach/stock-price-analysis-powerbi/main/data/processed/stock_prices_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Ticker", type text}, {"Company", type text}, {"Open", type number}, {"High", type number}, {"Low", type number}, {"Close", type number}, {"Adj Close", type number}, {"Volume", Int64.Type}, {"Daily Return %", type number}, {"MA20", type number}, {"MA200", type number}, {"Drawdown %", type number}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"YearMonth", type text}}, "en-US")
+			in
+				Typed

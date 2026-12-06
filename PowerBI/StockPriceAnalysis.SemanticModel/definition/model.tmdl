@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+	ref table 'Stock Prices Daily'
+	ref table Date
+	ref table Company
+	ref relationship 2189e3ca-dccc-44b8-86c7-2cec389a3272
+	ref relationship b5412f50-7e80-40b5-a911-32e927b70166
+	ref relationship 4fd094f2-c59b-4657-8297-cb18c7f573a2
+	ref relationship 28270d7c-aa13-4cbf-9e38-151c6aaafc11
+	ref relationship c6ca5f42-fc8c-4817-a14d-5530b2102f35
+	ref relationship 97fe51a8-180f-4f49-9308-ae6a07202a46

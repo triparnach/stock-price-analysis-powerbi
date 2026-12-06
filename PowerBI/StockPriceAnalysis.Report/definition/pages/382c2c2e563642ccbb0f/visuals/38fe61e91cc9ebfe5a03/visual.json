@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "38fe61e91cc9ebfe5a03",
+  "position": {
+    "x": 520,
+    "y": 18,
+    "z": 3000,
+    "width": 225,
+    "height": 82,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "Latest Close"
+                }
+              },
+              "queryRef": "Stock Prices Daily.Latest Close",
+              "nativeQueryRef": "Latest Close"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

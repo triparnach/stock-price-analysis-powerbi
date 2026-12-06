@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "1eefeba3c5c3bd7e572f",
+  "position": {
+    "x": 1000,
+    "y": 18,
+    "z": 5000,
+    "width": 260,
+    "height": 82,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "Total Volume"
+                }
+              },
+              "queryRef": "Stock Prices Daily.Total Volume",
+              "nativeQueryRef": "Total Volume"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

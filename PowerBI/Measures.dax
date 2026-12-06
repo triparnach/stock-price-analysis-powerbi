@@ -1,0 +1,26 @@
+-- Add these measures to the Stock Prices Daily table in Power BI Desktop.
+
+Latest Close =
+VAR LastDate = MAX ( 'Date'[Date] )
+RETURN
+    CALCULATE (
+        MAX ( 'Stock Prices Daily'[Adj Close] ),
+        KEEPFILTERS ( 'Date'[Date] = LastDate )
+    )
+
+Average Close = AVERAGE ( 'Stock Prices Daily'[Adj Close] )
+
+20-Day Moving Average = AVERAGE ( 'Stock Prices Daily'[MA20] )
+
+200-Day Moving Average = AVERAGE ( 'Stock Prices Daily'[MA200] )
+
+Total Volume = SUM ( 'Stock Prices Daily'[Volume] )
+
+Average Daily Volume = AVERAGE ( 'Stock Prices Daily'[Volume] )
+
+Average Daily Return % = AVERAGE ( 'Stock Prices Daily'[Daily Return %] )
+
+Annualized Volatility % =
+STDEV.P ( 'Stock Prices Daily'[Daily Return %] ) * SQRT ( 252 )
+
+Maximum Drawdown % = MIN ( 'Stock Prices Daily'[Drawdown %] )

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "aaf6521b7f38877d18ca",
+  "position": {
+    "x": 650,
+    "y": 410,
+    "z": 6000,
+    "width": 610,
+    "height": 285,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Company"
+                    }
+                  },
+                  "Property": "Ticker"
+                }
+              },
+              "queryRef": "Company.Ticker",
+              "nativeQueryRef": "Ticker",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Monthly"
+                    }
+                  },
+                  "Property": "Monthly Volume"
+                }
+              },
+              "queryRef": "Stock Prices Monthly.Monthly Volume",
+              "nativeQueryRef": "Monthly Volume"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

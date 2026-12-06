@@ -1,0 +1,68 @@
+table Date
+	lineageTag: 7453a67f-1dc8-4ca4-8f07-e095b42f0dbb
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Date
+		lineageTag: 17d7f521-987e-4318-927e-a74b9c89cdde
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+		lineageTag: 30ff1e7b-5b41-4b9c-8ea6-d23ac56df312
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+		lineageTag: 400efaf4-df1e-43b6-8bf4-8ea21a9858ca
+
+	column 'Month Number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Month Number
+		lineageTag: 532da6c4-8af1-4a88-bdef-e9e2a2220123
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		lineageTag: e74913f2-348d-48df-b1c5-c54542796573
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+		lineageTag: 8d5f98b6-40b5-4334-8662-6508bb1a6cc6
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Week Start
+		lineageTag: 722f2f49-73b7-439c-b9a3-d10013be099d
+
+	column 'Day Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Day Name
+		lineageTag: 0a8f58aa-3719-45a2-9c71-27b69d451f0a
+
+	column 'Is Trading Day'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Trading Day
+		lineageTag: 076529ed-ed7f-41c1-8025-0b15e714005e
+
+	partition Date = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/triparnach/stock-price-analysis-powerbi/main/data/processed/dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month Number", Int64.Type}, {"Month", type text}, {"YearMonth", type text}, {"Week Start", type date}, {"Day Name", type text}, {"Is Trading Day", type logical}}, "en-US")
+			in
+				Typed

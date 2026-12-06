@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "StockPriceAnalysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "50346ebc-0cf6-47c8-8539-b6eebdba03ca"
+  }
+}

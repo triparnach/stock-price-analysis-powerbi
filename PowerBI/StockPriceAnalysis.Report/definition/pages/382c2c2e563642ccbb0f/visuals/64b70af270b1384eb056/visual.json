@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "64b70af270b1384eb056",
+  "position": {
+    "x": 760,
+    "y": 18,
+    "z": 4000,
+    "width": 225,
+    "height": 82,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "Annualized Volatility %"
+                }
+              },
+              "queryRef": "Stock Prices Daily.Annualized Volatility %",
+              "nativeQueryRef": "Annualized Volatility %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,36 @@
+table Company
+	lineageTag: 6cc5bd60-825a-4e45-b6da-13f292a21428
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+		lineageTag: 894d3d72-f0d0-47da-95b8-64e124bc1c11
+
+	column Company
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company
+		lineageTag: b04b10e1-8100-4b51-aa83-88db2498dc65
+
+	column Exchange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: exchange
+		lineageTag: 2ac9c17c-52a1-40f6-a283-f7f925a43cde
+
+	column Currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency
+		lineageTag: 0673abcb-42b1-4e52-83d0-7518d097d6fa
+
+	partition Company = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/triparnach/stock-price-analysis-powerbi/main/data/processed/dim_company.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Ticker", type text}, {"company", type text}, {"exchange", type text}, {"currency", type text}}, "en-US")
+			in
+				Typed

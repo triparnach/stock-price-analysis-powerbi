@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f6085274ffaed3ea1d64",
+  "position": {
+    "x": 20,
+    "y": 120,
+    "z": 6000,
+    "width": 820,
+    "height": 560,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "Average Close"
+                }
+              },
+              "queryRef": "Stock Prices Daily.Average Close",
+              "nativeQueryRef": "Average Close"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "20-Day Moving Average"
+                }
+              },
+              "queryRef": "Stock Prices Daily.20-Day Moving Average",
+              "nativeQueryRef": "20-Day Moving Average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Prices Daily"
+                    }
+                  },
+                  "Property": "200-Day Moving Average"
+                }
+              },
+              "queryRef": "Stock Prices Daily.200-Day Moving Average",
+              "nativeQueryRef": "200-Day Moving Average"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Company"
+                    }
+                  },
+                  "Property": "Ticker"
+                }
+              },
+              "queryRef": "Company.Ticker",
+              "nativeQueryRef": "Ticker"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

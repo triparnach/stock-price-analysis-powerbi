@@ -64,4 +64,3 @@ PowerBI/              PBIP report, model, theme, measures, and refresh notes
 ## License
 
 Code is provided for learning and portfolio use. Yahoo Finance market data remains subject to its source terms and should not be redistributed beyond the applicable terms.
-

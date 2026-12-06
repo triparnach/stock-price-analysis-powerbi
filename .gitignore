@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.pbix
+*.pbit
+PowerBI/.pbi/
+PowerBI/StockPriceAnalysis.SemanticModel/.pbi/
+PowerBI/StockPriceAnalysis.SemanticModel/.cache/
+PowerBI/StockPriceAnalysis.SemanticModel/definition/expressions.tmdl
+PowerBI/StockPriceAnalysis.SemanticModel/diagramLayout.json

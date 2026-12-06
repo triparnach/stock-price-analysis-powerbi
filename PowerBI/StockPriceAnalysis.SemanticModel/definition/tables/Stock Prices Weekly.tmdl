@@ -1,0 +1,103 @@
+table 'Stock Prices Weekly'
+	lineageTag: 410f89c5-204f-47b3-9711-c38345fb12e8
+
+	measure 'Weekly Close' = AVERAGE ( 'Stock Prices Weekly'[Adj Close] )
+		formatString: $#,0.00;($#,0.00);-
+		lineageTag: 79f58ed0-a873-476c-9a64-6c7b1eeed622
+
+	measure 'Weekly Volume' = SUM ( 'Stock Prices Weekly'[Volume] )
+		formatString: #,0
+		lineageTag: 7cef5d9a-85e6-4f14-b2ca-c7b274a4c10f
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Date
+		lineageTag: 991b4143-e632-4d45-a6e4-39faeb254eca
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+		lineageTag: 28507f56-090b-4941-ac7e-2e5cda80ef28
+
+	column Company
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Company
+		lineageTag: a9b3cdb1-a76a-492d-9bb0-4b7584c08d49
+
+	column Open
+		dataType: double
+		summarizeBy: average
+		sourceColumn: Open
+		lineageTag: 3df7cbf6-9852-4b48-8bb5-cc9e590965cc
+
+	column High
+		dataType: double
+		summarizeBy: average
+		sourceColumn: High
+		lineageTag: 73877e56-e389-4217-98d0-f8b0e88fc047
+
+	column Low
+		dataType: double
+		summarizeBy: average
+		sourceColumn: Low
+		lineageTag: 0d3c1f6c-7fe7-46ca-85cc-4a6ed67c4d67
+
+	column Close
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Close
+		lineageTag: 81fe04a9-a209-45cc-8840-2781849bdbed
+
+	column 'Adj Close'
+		dataType: double
+		formatString: $#,0.00;($#,0.00);-
+		summarizeBy: average
+		sourceColumn: Adj Close
+		lineageTag: 8a85046e-5be5-4bde-bf7f-ac75a0a89e6c
+
+	column Volume
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Volume
+		lineageTag: 5777b30a-0f34-4dda-bb44-b95416f9bb02
+
+	column 'Daily Return %'
+		dataType: double
+		formatString: 0.00%;(0.00%);-
+		summarizeBy: average
+		sourceColumn: Daily Return %
+		lineageTag: bdac4ecc-93fa-47d7-bca8-3fa3455bc980
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+		lineageTag: 038794a6-5fb5-4275-ae22-b3ce2ff7a4ae
+
+	column Month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Month
+		lineageTag: 6b8da8bc-8446-429c-95bd-e1b5bd08080a
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+		lineageTag: aed41baa-32ab-45b6-ad57-64455dce4f29
+
+	partition 'Stock Prices Weekly' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/triparnach/stock-price-analysis-powerbi/main/data/processed/stock_prices_weekly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Ticker", type text}, {"Company", type text}, {"Open", type number}, {"High", type number}, {"Low", type number}, {"Close", type number}, {"Adj Close", type number}, {"Volume", Int64.Type}, {"Daily Return %", type number}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"YearMonth", type text}}, "en-US")
+			in
+				Typed
