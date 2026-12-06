@@ -47,34 +47,6 @@
               },
               "queryRef": "Stock Prices Daily.Average Close",
               "nativeQueryRef": "Average Close"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stock Prices Daily"
-                    }
-                  },
-                  "Property": "20-Day Moving Average"
-                }
-              },
-              "queryRef": "Stock Prices Daily.20-Day Moving Average",
-              "nativeQueryRef": "20-Day Moving Average"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stock Prices Daily"
-                    }
-                  },
-                  "Property": "200-Day Moving Average"
-                }
-              },
-              "queryRef": "Stock Prices Daily.200-Day Moving Average",
-              "nativeQueryRef": "200-Day Moving Average"
             }
           ]
         },
