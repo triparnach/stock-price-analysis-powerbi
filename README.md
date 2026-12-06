@@ -2,9 +2,9 @@
 
 Download real historical market prices, analyze them with Pandas time-series tools, and explore the results in an interactive Power BI report.
 
-**[Open the interactive browser dashboard](https://triparnach.github.io/stock-price-analysis-powerbi/)** · **[Open the Power BI project](PowerBI/StockPriceAnalysis.pbip)**
+**[Open the interactive browser dashboard](https://triparnach.github.io/stock-price-analysis-powerbi/)** · **[Download the Power BI Desktop report (.pbix)](https://github.com/triparnach/stock-price-analysis-powerbi/raw/refs/heads/main/PowerBI/StockPriceAnalysis.pbix)** · **[Browse the editable Power BI project](PowerBI/StockPriceAnalysis.pbip)**
 
-The browser dashboard is published for portfolio visitors; the Power BI project is included for review and refresh in Power BI Desktop.
+This repository includes the native Power BI Desktop report and its editable PBIP source. The PBIX opens with an embedded data snapshot through **December 4, 2026**; the PBIP source reads the public CSV files for refresh. The browser dashboard is a live portfolio preview for visitors without Power BI Desktop.
 
 ![Stock dashboard preview](docs/assets/stock-analysis-dashboard.png)
 
@@ -18,7 +18,7 @@ The browser dashboard is published for portfolio visitors; the Power BI project 
 - Daily percentage returns, 20-day and 200-day moving averages, and drawdown.
 - Calendar and company dimensions prepared for a Power BI star schema.
 - An analysis notebook with close-price, moving-average, and volume charts.
-- A source-controlled Power BI project, DAX measures, and dashboard refresh notes.
+- A ready-to-open Power BI Desktop report (`.pbix`) and editable source project (`.pbip`), plus DAX measures and refresh notes.
 - A public interactive browser dashboard with company, date, price-frequency, and price-field filters.
 - A visual dashboard preview embedded above so the work is visible directly on this page.
 
@@ -52,12 +52,12 @@ This updates `docs/index.html` and the README preview image. GitHub Actions publ
 
 ## Open the Power BI report
 
-1. Install Power BI Desktop for Windows.
-2. Open [`PowerBI/StockPriceAnalysis.pbip`](PowerBI/StockPriceAnalysis.pbip).
-3. If prompted, sign in to Power BI Desktop or choose to continue without signing in. The report uses public CSV files and has no API keys.
-4. Use the **Company** and **Date** slicers to filter the dashboard; selecting a company or date range cross-filters the charts.
+1. Download the [Power BI Desktop report (.pbix)](https://github.com/triparnach/stock-price-analysis-powerbi/raw/refs/heads/main/PowerBI/StockPriceAnalysis.pbix) and open it in Power BI Desktop for Windows.
+2. Explore the **Market Overview** and **Returns & Frequency** pages. Use the company and date slicers to filter the charts.
+3. The PBIX contains an embedded snapshot through **December 4, 2026**, so its visuals open immediately.
+4. To edit the model or refresh data, open the [PBIP source project](PowerBI/StockPriceAnalysis.pbip). It reads public CSV files and needs no API keys.
 
-For a fresh data pull, run the Python refresh command above, push the changed CSV files to the repository's `main` branch, then choose **Refresh** in Power BI Desktop. More details are in [`PowerBI/README.md`](PowerBI/README.md).
+For current data, run the Python refresh command above, push the updated CSVs to `main`, then open the PBIP source project and choose **Refresh** in Power BI Desktop. Save or export a new PBIX after refreshing if you want an updated downloadable snapshot. See [`PowerBI/README.md`](PowerBI/README.md) for details.
 
 ## Data and calculation notes
 
