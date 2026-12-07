@@ -7,8 +7,7 @@ Download real historical market prices, analyze them with Pandas time-series too
 This repository includes the native Power BI Desktop report and its editable PBIP source. The PBIX opens with an embedded data snapshot through **December 4, 2026**; the PBIP source reads the public CSV files for refresh. The browser dashboard is a live portfolio preview for visitors without Power BI Desktop.
 
 ![Stock dashboard preview](docs/assets/stock-analysis-dashboard.png)
-
-**Roadmap project:** [Stock Price Analysis](https://roadmap.sh/projects/stock-price-analysis)  
+ 
 **Power BI project:** [`PowerBI/StockPriceAnalysis.pbip`](PowerBI/StockPriceAnalysis.pbip)
 
 ## What is included
